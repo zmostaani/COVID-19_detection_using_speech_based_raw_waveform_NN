@@ -1,0 +1,137 @@
+# jgen -vvv grid_search.yaml config_template.py 'generated/config_{{ train.model }}_{{ train.database_name }}.py' run_template.sh run.sh
+train:
+
+# jgen -vvv grid_search.yaml config_template_philips_ds.py 'generated/config_{{ train.model }}_{{ train.database_name }}.py' run_template.sh run_philips_ds.sh
+
+
+  # - {
+  #   model: model_test_no_hidden,
+  #   batch_size: 32,
+  #   win: 2,
+  #   batch_norm: true,
+  #   # loss: correlation,
+  #   first_hidden: false
+  # }
+  # - {
+  #   model: model_test,
+  #   batch_size: 400,
+  #   win: 2,
+  #   batch_norm: true,
+  #   loss: correlation_mse,
+  #   database_name: ["philips_ds", "ucl"],
+  #   seed: 1,
+  # }
+
+  # - {
+  #   model: model_test_records,
+  #   batch_size: 1024,
+  #   win: 4,
+  #   batch_norm: true,
+  #   loss: correlation_mse,
+  #   tf_records: correlation/win4_corrwin1024_aug0
+  # }
+  # - {
+  #   model: model_test_kernel,
+  #   batch_size: 32,
+  #   first_kernel: 320,
+  #   win: 2,
+  #   batch_norm: true,
+  # }
+
+
+### models with downsampled version of philips database:
+
+# jgen -vvv grid_search.yaml config_template_philips_ds.py 'generated/config_{{ train.model }}_{{ train.database_name }}.py' run_template.sh run_philips_ds.sh
+
+  # - {
+  #   model: model_01_test,
+  #   batch_size: 400,
+  #   win: 2,
+  #   batch_norm: true,
+  #   loss: correlation_mse,
+  #   database_name: "philips_ds",
+  #   job_memory: 10,
+  # }
+
+
+crossdb:
+
+# jgen -vvv grid_search.yaml config_template_cdb.py 'generated_cdb/config_{{ crossdb.model }}_train_on_{{ crossdb.trained_database }}_test_on_{{ crossdb.database_name }}.py' run_template_cdb.sh run_cdb_philips_ds_dicova_count.sh
+# jgen -vvv grid_search.yaml config_template_cdb.py 'generated_cdb/config_{{
+# crossdb.model }}_train_on_{{ crossdb.trained_database }}_test_on_{{
+# crossdb.database_name }}_{{ crossdb.track }}_embedding.py' run_template_cdb.sh
+# run_cdb_philips_ds_dicova_speech_embedding.sh
+  # - {
+  #   model: model_01_corr_mse_test,
+  #   win: 2,
+  #   batch_norm: True,
+  #   train_mode: "cv",
+  #   loss: correlation_mse,
+  #   trained_database: "philips_ds",
+  #   database_name: "dicova2_t3_speech",
+  #   job_memory: 20,
+  #   layer_embedding: "batch_normalization_4",
+  # }
+
+  # - {
+  #   model: dnn_5_S_CNN_Raw_cnn10-no-norm_context12_test,
+  #   win: 0.25,
+  #   train_mode: "cv",
+  #   trained_database: "ami",
+  #   database_name: "dicova2_t3_speech",
+  #   job_memory: 10,
+  #   layer_embedding: "dense_1",
+  #   use_case: "phone",
+  #   shift: 0.01,
+  #   track: "cough",
+  # }
+
+  - {
+    model: dnn_5_S_CNN_Raw_cnn10-no-norm_context12,
+    win: 0.25,
+    # batch_norm: True,
+    train_mode: "cv",
+    # loss: correlation_mse,
+    trained_database: "ami",
+    database_name: "dicova2_t3_speech",
+    job_memory: 10,
+    layer_embedding: "dense_1",
+    use_case: "phone",
+    shift: 0.01,
+    track: "cough",
+  }
+
+  # - {
+  #   model: model_05_corr_mse,
+  #   win: 3,
+  #   batch_norm: True,
+  #   train_mode: "cv",
+  #   loss: correlation_mse,
+  #   trained_database: "philips_ds",
+  #   database_name: "dicova2_t3_speech",
+  #   job_memory: 20,
+  #   layer_embedding: "batch_normalization_4",
+  # }
+
+  # - {
+  #   model: model_11_mse,
+  #   win: 3,
+  #   batch_norm: True,
+  #   train_mode: "cv",
+  #   trained_database: "philips_ds",
+  #   database_name: "dicova2_t3_speech",
+  #   job_memory: 20,
+  #   layer_embedding: "batch_normalization_4",
+  # }
+
+  # - {
+  #   model: model_05_corr,
+  #   win: 3,
+  #   batch_norm: True,
+  #   train_mode: "cv",
+  #   loss: correlation,
+  #   trained_database: "philips_ds",
+  #   database_name: "dicova2_t3_speech",
+  #   job_memory: 20,
+  #   layer_embedding: "batch_normalization_4",
+  # }
